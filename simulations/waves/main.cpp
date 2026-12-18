@@ -20,6 +20,7 @@ int main() {
     BeginDrawing();
     ClearBackground(BLACK);
     float dt = GetFrameTime();
+    if (dt > 0.033f) dt = 0.033f;
 
 
     
@@ -38,6 +39,8 @@ int main() {
 
     verticalVelocity[n] += accelerationY * dt;
     offset[n] += verticalVelocity[n] * dt;
+    //damping
+    offset[n] *= 0.921f;
 
     }
 
