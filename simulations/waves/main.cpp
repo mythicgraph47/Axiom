@@ -5,14 +5,9 @@ int main() {
     InitWindow(800, 600, "Wave Mechanics and Vibrations");
     SetTargetFPS(60);
 
-    
-    float dt = GetFrameTime();
-
-    
     //declarations
 
     float x[5] = {100, 250, 400, 550, 700};
-    float y[5] = {300, 300, 300, 300, 300};
     // float x1 = 100, y1 = 300;
     // float x2 = 400, y2 = 300;
     // float x3 = 700, y3 = 300;
@@ -20,14 +15,11 @@ int main() {
     float offset[5] = {0.0, 0.0, 100.0, 0.0, 0.0};
     float verticalVelocity[5] = {0, 0, 0, 0, 0};
     float k_constant = 80.0f; //strength of spring
-    float accelerationY;
-
-
-
     while (!WindowShouldClose()) {
 
     BeginDrawing();
     ClearBackground(BLACK);
+    float dt = GetFrameTime();
 
 
     
@@ -40,12 +32,12 @@ int main() {
 
     for (int n = 1; n < 4; ++n)  {
 
-    float leftPull = k_constant* (y[1] - y[2]);
-    float rightPull = k_constant* (y[2] - y[3]);
+    float leftPull = k_constant * (offset[n - 1] - offset[n]);
+    float rightPull = k_constant * (offset[n + 1] - offset[n]);
     float accelerationY = leftPull + rightPull;
 
-    verticalVelocity[2] += accelerationY* dt;
-    y[2] += verticalVelocity[2]* dt;
+    verticalVelocity[n] += accelerationY * dt;
+    offset[n] += verticalVelocity[n] * dt;
 
     }
 
@@ -56,31 +48,31 @@ int main() {
 
 
     
-    DrawLineV({x1, y1}, {x2, y2}, 3.0f, WHITE);
-    DrawLineV({x2, y2}, {x3, y3}, 3.0f, WHITE);
+    // DrawLineV({x1, y1}, {x2, y2}, 3.0f, WHITE);
+    // DrawLineV({x2, y2}, {x3, y3}, 3.0f, WHITE);
 
-    DrawCircleV({x1, y1}, 6.0f, RED);
-    DrawCircleV({x2, y2}, 6.0f, GREEN);
-    DrawCircleV({x3, y3}, 6.0f, RED);
+    // DrawCircleV({x1, y1}, 6.0f, RED);
+    // DrawCircleV({x2, y2}, 6.0f, GREEN);
+    // DrawCircleV({x3, y3}, 6.0f, RED);
 
     //lines
     for (int n = 0; n < 4; ++n) {
-        float positionX1 = x[n];
-        float positionY1 = 300 - y[n];
-        float positionX2 = x[n + 1];
-        float positionY2 = 300 - y[n + 1];
+        float px1 = x[n];
+        float py1 = 300 - offset[n];
+        float px2 = x[n + 1];
+        float py2 = 300 - offset[n + 1];
 
-        DrawLineV({positionX1, positionY1}, {positionX2, positionY2}, 3.0f, WHITE);
+        DrawLineEx({px1, py1}, {px2, py2}, 3.0f, WHITE);
     }
 
     //dots
-    for (int n = 0; n < 4; ++n) {
+    for (int n = 0; n < 5; ++n) {
         float positionX = x[n];
-        float positionY = 300 - y[n];
+        float positionY = 300 - offset[n];
         if (n == 0 or n == 4) {
-            DrawCircleV({positionX, positionY}, 6.0f; RED);
+            DrawCircleV({positionX, positionY}, 6.0f, RED);
         } else {
-            DrawCircleV({positionX, positionY, 6.0f, GREEN})
+            DrawCircleV({positionX, positionY}, 6.0f, GREEN);
         }
     }
 

@@ -30,12 +30,12 @@ int main() {
         BeginDrawing();
         ClearBackground(BLACK);
 
-        DrawLineV({x1, y1}, {x2, y2}, 3.0f, WHITE);
-        DrawLineV({x2, y2}, {x3, y3}, 3.0f, WHITE);
+        // DrawLineV({x1, y1}, {x2, y2}, 3.0f, WHITE);
+        // DrawLineV({x2, y2}, {x3, y3}, 3.0f, WHITE);
 
-        DrawCircleV({x1, y1}, 6.0f, RED);
-        DrawCircleV({x2, y2}, 6.0f, GREEN);
-        DrawCircleV({x3, y3}, 6.0f, RED);
+        // DrawCircleV({x1, y1}, 6.0f, RED);
+        // DrawCircleV({x2, y2}, 6.0f, GREEN);
+        // DrawCircleV({x3, y3}, 6.0f, RED);
 
         EndDrawing();
     }
