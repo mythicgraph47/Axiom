@@ -7,13 +7,17 @@ int main() {
 
     while (!WindowShouldClose()) {
 
-        BeginDrawing();
-        ClearBackground(BLACK);
+    //declarations
+    float x1 = 100, y1 = 300;
+    float x2 = 400, y2 = 300;
+    float x3 = 700, y3 = 300;
 
+    DrawLineV({x1, y1}, {x2, y2}, 3.0f, WHITE);
+    DrawLineV({x2, y2}, {x3, y3}, 3.0f, WHITE);
 
-
-        DrawLine(100, 300, 600, 300, WHITE);
-
+    DrawCircleV({x1, y1}, 6.0f, RED);
+    DrawCircleV({x2, y2}, 6.0f, GREEN);
+    DrawCircleV({x3, y3}, 6.0f, RED);
 
 
         EndDrawing();
